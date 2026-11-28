@@ -17,3 +17,5 @@
 HTML, CSS и JavaScript.
 
 Проект представляет собой статическую учебную версию сайта.
+
+Демо: https://mrsam26.github.io/EduFlow/
