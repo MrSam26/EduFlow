@@ -1,3 +1,4 @@
+/* EduFlow. Общие цвета и размеры из макетов Figma. */
 :root {
   --blue: #4169ff;
   --text: #202d48;
@@ -9,6 +10,7 @@
   --pale-green: #e7f7ef;
 }
 
+/* Универсальный селектор и селекторы тегов. */
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--text); font-family: Inter, Arial, sans-serif; font-size: 12px; line-height: 1.4; }
 h1, h2, h3, p { margin: 0; }
@@ -25,11 +27,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: 12px; padding: 0; font-weight: 600; font-size: 13px; }
 [hidden] { display: none !important; }
 
+/* Доступная навигация с клавиатуры. Селектор псевдокласса. */
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .skip-link { position: fixed; top: -100px; left: 12px; z-index: 20; padding: 12px; background: white; }
 .skip-link:focus { top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
+/* Селекторы классов и вложенные селекторы. */
 .app-layout { display: flex; min-height: 100vh; }
 .sidebar { flex: 0 0 224px; width: 224px; padding: 26px 24px; background: var(--sidebar); }
 .brand { display: flex; align-items: center; gap: 8px; width: fit-content; color: var(--text); font-size: 18px; font-weight: 700; }
@@ -46,7 +50,6 @@ legend { margin-bottom: 12px; padding: 0; font-weight: 600; font-size: 13px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .section-heading a { font-size: 10px; }
 .stack { display: grid; gap: 19px; }
-.row { display: flex; align-items: center; gap: 12px; }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 8px 14px; border: 1px solid transparent; border-radius: 5px; background: var(--blue); color: white; font-size: 11px; font-weight: 600; line-height: 1.4; }
@@ -65,8 +68,10 @@ legend { margin-bottom: 12px; padding: 0; font-weight: 600; font-size: 13px; }
 .badge.high { background: #fcecef; color: #c9687c; }
 .badge.purple { background: #efedfa; color: #8e7edb; }
 
-input[type="text"], input[type="email"], input[type="password"], input[type="date"],
-input[type="tel"], input[type="search"], select, textarea {
+/* Формы. Групповые селекторы и селекторы атрибутов. */
+input[type="text"]:not(.form-control), input[type="email"]:not(.form-control),
+input[type="password"]:not(.form-control), input[type="date"],
+input[type="tel"], input[type="search"], select:not(.form-select), textarea {
   display: block; width: 100%; min-width: 0; min-height: 34px; padding: 8px 11px;
   border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--text);
 }
@@ -92,11 +97,8 @@ textarea { min-height: 64px; resize: vertical; }
 .form-help { font-size: 10px; color: var(--muted); }
 
 /* Главная страница. */
-.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 19px; }
-.summary-card { display: flex; gap: 12px; align-items: center; min-height: 76px; padding: 13px; border-radius: 8px; background: var(--pale-blue); }
-.summary-card:nth-child(2) { background: var(--pale-green); }
-.summary-card:nth-child(3) { background: #efedfa; }
-.summary-card:nth-child(4) { background: #edfaf6; }
+.summary-grid { margin-bottom: 19px; }
+.summary-card { gap: 12px; min-height: 76px; padding: 13px; }
 .summary-card strong { display: block; font-size: 23px; line-height: 1.4; }
 .summary-card p { margin-top: 1px; font-size: 10px; color: var(--muted); }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 27px; }
@@ -172,12 +174,11 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 9px; }
 
 /* Таблица задач. */
 .task-filters { display: grid; grid-template-columns: 270px repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 19px; }
-.task-filters select { font-size: 11px; color: var(--muted); min-height: 31px; padding: 7px 10px; }
+.task-filters select:not(.form-select) { font-size: 11px; color: var(--muted); min-height: 31px; padding: 7px 10px; }
 .table-scroll { max-width: 100%; overflow-x: auto; }
 .tasks-table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
-.tasks-table thead { background: var(--sidebar); }
 .tasks-table th { padding: 9px 6px; color: var(--muted); font-size: 10px; font-weight: 400; }
-.tasks-table td { border-bottom: 1px solid var(--line); padding: 10px 6px; font-size: 11px; height: 39px; }
+.tasks-table td { padding: 10px 6px; font-size: 11px; height: 39px; }
 .tasks-table th:first-child, .tasks-table td:first-child { width: 26px; padding-left: 0; }
 .tasks-table th:nth-child(2) { width: 100%; }
 .tasks-table td:nth-child(2) a { color: var(--text); font-size: 12px; }
@@ -296,7 +297,6 @@ dialog form { display: grid; gap: 16px; }
   .page-header { align-items: flex-start; flex-wrap: wrap; }
   .page-date { width: 100%; }
   h1 { font-size: 23px; }
-  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-card { gap: 8px; }
   .summary-card p { font-size: 9px; }
   .task-row { flex-wrap: wrap; gap: 10px; }
@@ -328,63 +328,26 @@ dialog form { display: grid; gap: 16px; }
 }
 
 
-
-/* Лабораторная работа №5 — CSS-анимации */
-
+/* CSS-анимации из лабораторной работы №5. */
 @keyframes appear-from-below {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fill-course-progress {
   from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-.course-progress {
-  background: #dce5f5;
-  border-radius: 9px;
-  overflow: hidden;
-}
-
-.course-progress progress {
-  appearance: none;
-  background: transparent;
-  transform-origin: left center;
-}
-
-.course-progress progress::-webkit-progress-bar {
-  background: transparent;
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .auth-main > [role="tabpanel"]:not([hidden]) {
     animation: appear-from-below 600ms ease-out;
   }
-
-  .summary-grid > .summary-card {
+  .summary-grid .summary-card {
     animation: appear-from-below 450ms ease-out backwards;
   }
-
-  .summary-grid > .summary-card:nth-child(2) {
-    animation-delay: 120ms;
-  }
-
-  .summary-grid > .summary-card:nth-child(3) {
-    animation-delay: 240ms;
-  }
-
-  .summary-grid > .summary-card:nth-child(4) {
-    animation-delay: 360ms;
-  }
-
-  .course-progress progress {
-    animation: fill-course-progress 900ms ease-out;
-  }
+  .summary-grid > :nth-child(2) .summary-card { animation-delay: 120ms; }
+  .summary-grid > :nth-child(3) .summary-card { animation-delay: 240ms; }
+  .summary-grid > :nth-child(4) .summary-card { animation-delay: 360ms; }
+  .course-progress-fill { animation: fill-course-progress 900ms ease-out; }
 }

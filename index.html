@@ -8,7 +8,9 @@
       Мой день — EduFlow
     </title>
     <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/bootstrap-eduflow.css">
     <script src="assets/script.js" defer>
     </script>
   </head>
@@ -67,6 +69,14 @@
               Профиль
             </span>
           </a>
+          <a href="login.html">
+            <span class="icon" aria-hidden="true">
+              <img src="assets/img/icon-login.svg" alt="">
+            </span>
+            <span>
+              Вход / Регистрация
+            </span>
+          </a>
         </nav>
       </aside>
       <main class="main-content" id="content">
@@ -78,59 +88,67 @@
             Четверг, 15 мая 2026 ☀
           </p>
         </header>
-        <section class="summary-grid" aria-label="Показатели обучения">
-          <article class="summary-card">
-            <span class="icon" aria-hidden="true">
-              <img src="assets/img/icon-calendar-check.svg" alt="">
-            </span>
-            <div>
-              <strong>
-                3
-              </strong>
-              <p>
-                Задачи на сегодня
-              </p>
-            </div>
-          </article>
-          <article class="summary-card">
-            <span class="icon" aria-hidden="true">
-              <img src="assets/img/icon-summary-check.svg" alt="">
-            </span>
-            <div>
-              <strong>
-                5
-              </strong>
-              <p>
-                Завершено за неделю
-              </p>
-            </div>
-          </article>
-          <article class="summary-card">
-            <span class="icon" aria-hidden="true">
-              <img src="assets/img/icon-focus.svg" alt="">
-            </span>
-            <div>
-              <strong>
-                4ч
-              </strong>
-              <p>
-                Время фокуса
-              </p>
-            </div>
-          </article>
-          <article class="summary-card">
-            <span class="icon" aria-hidden="true">
-              <img src="assets/img/icon-trend.svg" alt="">
-            </span>
-            <div>
-              <strong>
-                78%
-              </strong>
-              <p>
-                Продуктивность
-              </p>
-            </div>
-          </article>
+        <section class="summary-grid row row-cols-2 row-cols-xl-4 g-3" aria-label="Показатели обучения">
+          <div class="col">
+            <article class="card summary-card h-100 flex-row align-items-center">
+              <span class="icon" aria-hidden="true">
+                <img src="assets/img/icon-calendar-check.svg" alt="">
+              </span>
+              <div>
+                <strong>
+                  3
+                </strong>
+                <p>
+                  Задачи на сегодня
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card summary-card h-100 flex-row align-items-center">
+              <span class="icon" aria-hidden="true">
+                <img src="assets/img/icon-summary-check.svg" alt="">
+              </span>
+              <div>
+                <strong>
+                  5
+                </strong>
+                <p>
+                  Завершено за неделю
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card summary-card h-100 flex-row align-items-center">
+              <span class="icon" aria-hidden="true">
+                <img src="assets/img/icon-focus.svg" alt="">
+              </span>
+              <div>
+                <strong>
+                  4ч
+                </strong>
+                <p>
+                  Время фокуса
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card summary-card h-100 flex-row align-items-center">
+              <span class="icon" aria-hidden="true">
+                <img src="assets/img/icon-trend.svg" alt="">
+              </span>
+              <div>
+                <strong>
+                  78%
+                </strong>
+                <p>
+                  Продуктивность
+                </p>
+              </div>
+            </article>
+          </div>
         </section>
         <div class="dashboard-grid">
           <section aria-labelledby="today-title">

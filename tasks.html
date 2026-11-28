@@ -8,7 +8,9 @@
       Все задачи — EduFlow
     </title>
     <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/bootstrap-eduflow.css">
     <script src="assets/script.js" defer>
     </script>
   </head>
@@ -95,7 +97,7 @@
             <label class="sr-only" for="course-filter">
               Проект или курс
             </label>
-            <select id="course-filter" name="course">
+            <select class="form-select form-select-sm" id="course-filter" name="course">
               <option value="all">
                 Все проекты
               </option>
@@ -117,7 +119,7 @@
             <label class="sr-only" for="priority-filter">
               Приоритет
             </label>
-            <select id="priority-filter" name="priority">
+            <select class="form-select form-select-sm" id="priority-filter" name="priority">
               <option value="all">
                 Все приоритеты
               </option>
@@ -136,7 +138,7 @@
             <label class="sr-only" for="status-filter">
               Статус задачи
             </label>
-            <select id="status-filter" name="status">
+            <select class="form-select form-select-sm" id="status-filter" name="status">
               <option value="all">
                 Все статусы
               </option>
@@ -152,8 +154,8 @@
             </select>
           </div>
         </form>
-        <div class="table-scroll">
-          <table class="tasks-table">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle tasks-table">
             <caption class="sr-only">
               Список учебных задач
             </caption>

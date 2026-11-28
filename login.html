@@ -8,7 +8,9 @@
       Вход и регистрация — EduFlow
     </title>
     <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/bootstrap-eduflow.css">
     <script src="assets/script.js" defer>
     </script>
   </head>
@@ -63,13 +65,13 @@
               <label for="login-email">
                 Email
               </label>
-              <input id="login-email" name="login-email" type="email" required autocomplete="email" placeholder="user@example.com">
+              <input class="form-control form-control-sm" id="login-email" name="login-email" type="email" required autocomplete="email" placeholder="user@example.com">
             </div>
             <div class="field">
               <label for="login-password">
                 Пароль
               </label>
-              <input id="login-password" name="login-password" type="password" required autocomplete="current-password" minlength="6" placeholder="Введите пароль">
+              <input class="form-control form-control-sm" id="login-password" name="login-password" type="password" required autocomplete="current-password" minlength="6" placeholder="Введите пароль">
             </div>
             <div class="auth-options">
               <label class="check-label">
@@ -82,7 +84,7 @@
                 Забыли пароль?
               </button>
             </div>
-            <button class="button full-width" type="submit">
+            <button class="btn btn-primary btn-eduflow w-100" type="submit">
               Войти
             </button>
           </form>
@@ -111,27 +113,27 @@
               <label for="register-name">
                 Имя
               </label>
-              <input id="register-name" name="register-name" type="text" required autocomplete="given-name" placeholder="Ваше имя" maxlength="60">
+              <input class="form-control form-control-sm" id="register-name" name="register-name" type="text" required autocomplete="given-name" placeholder="Ваше имя" maxlength="60">
             </div>
             <div class="field">
               <label for="register-email">
                 Email
               </label>
-              <input id="register-email" name="register-email" type="email" required autocomplete="email" placeholder="user@example.com">
+              <input class="form-control form-control-sm" id="register-email" name="register-email" type="email" required autocomplete="email" placeholder="user@example.com">
             </div>
             <div class="field">
               <label for="register-password">
                 Пароль
               </label>
-              <input id="register-password" name="register-password" type="password" required autocomplete="new-password" minlength="6" placeholder="Не менее 6 символов">
+              <input class="form-control form-control-sm" id="register-password" name="register-password" type="password" required autocomplete="new-password" minlength="6" placeholder="Не менее 6 символов">
             </div>
             <div class="field">
               <label for="confirm-password">
                 Повтор пароля
               </label>
-              <input id="confirm-password" name="confirm-password" type="password" required autocomplete="new-password" minlength="6" placeholder="Повторите пароль">
+              <input class="form-control form-control-sm" id="confirm-password" name="confirm-password" type="password" required autocomplete="new-password" minlength="6" placeholder="Повторите пароль">
             </div>
-            <button class="button full-width" type="submit">
+            <button class="btn btn-primary btn-eduflow w-100" type="submit">
               Зарегистрироваться
             </button>
             <p class="form-status" role="status">
