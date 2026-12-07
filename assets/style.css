@@ -176,6 +176,9 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 9px; }
 .task-filters { display: grid; grid-template-columns: 270px repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 19px; }
 .task-filters select:not(.form-select) { font-size: 11px; color: var(--muted); min-height: 31px; padding: 7px 10px; }
 .table-scroll { max-width: 100%; overflow-x: auto; }
+.scroll-region { position: relative; max-width: 100%; overflow-x: auto; }
+.scroll-region:focus-visible { outline-offset: -2px; }
+.scroll-hint { display: none; }
 .tasks-table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
 .tasks-table th { padding: 9px 6px; color: var(--muted); font-size: 10px; font-weight: 400; }
 .tasks-table td { padding: 10px 6px; font-size: 11px; height: 39px; }
@@ -289,20 +292,23 @@ dialog form { display: grid; gap: 16px; }
   .course-card .course-icon { flex-basis: 42px; width: 42px; height: 42px; }
 }
 @media (max-width: 760px) {
+  body { font-size: 14px; }
   .app-layout { display: block; }
   .sidebar { width: 100%; padding: 18px 16px; }
-  .sidebar nav { flex-direction: row; flex-wrap: wrap; gap: 5px; margin-top: 15px; }
-  .sidebar nav a { min-height: 36px; padding: 8px; gap: 7px; font-size: 11px; }
+  .sidebar nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+  .sidebar nav a { min-height: 44px; padding: 8px; gap: 7px; font-size: 13px; overflow-wrap: anywhere; }
   .main-content { padding: 24px 16px; }
-  .page-header { align-items: flex-start; flex-wrap: wrap; }
+  .page-header { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
   .page-date { width: 100%; }
   h1 { font-size: 23px; }
+  .summary-grid.row { --bs-gutter-x: .75rem; --bs-gutter-y: .75rem; }
   .summary-card { gap: 8px; }
-  .summary-card p { font-size: 9px; }
+  .summary-card p { font-size: 11px; overflow-wrap: anywhere; }
+  .dashboard-grid > aside { max-width: none; }
   .task-row { flex-wrap: wrap; gap: 10px; }
   .task-row .task-title { flex-basis: calc(100% - 30px); }
   .task-row .task-course { margin-left: 24px; flex: 1; }
-  .task-row time { width: auto; }
+  .task-row time { width: auto; font-size: 11px; }
   .course-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .toolbar { flex-wrap: wrap; }
   .toolbar .search-field { width: 100%; }
@@ -312,19 +318,41 @@ dialog form { display: grid; gap: 16px; }
   .form-grid { grid-template-columns: minmax(0, 1fr); }
   .task-filters { grid-template-columns: minmax(0, 1fr); }
   .auth-layout { grid-template-columns: minmax(0, 1fr); }
-  .auth-promo { padding: 24px; }
-  .auth-promo-inner { grid-template-columns: 1fr 130px; gap: 14px; padding-top: 30px; }
+  .auth-promo { padding: 16px; }
+  .auth-promo-inner { grid-template-columns: minmax(0, 1fr) min(130px, 30vw); gap: 14px; padding-top: 16px; }
   .auth-promo h2 { font-size: 25px; }
-  .auth-promo p { font-size: 12px; }
-  .auth-main { padding: 30px 24px; }
+  .auth-promo p { font-size: 13px; }
+  .auth-main { width: 100%; max-width: 560px; justify-self: center; padding: 24px 16px; }
+  .auth-form { gap: 16px; }
+  .auth-options { flex-wrap: wrap; font-size: 12px; }
+  .auth-options .text-button { font-size: inherit; }
+  .field > label { font-size: 12px; }
+  .button, .tabs .tab { min-height: 44px; }
+  .auth-main .auth-form .btn-eduflow { min-height: 44px; font-size: 14px; }
+  .field > input:not([type="file"]), .field > select, .field > textarea,
+  .task-filters select, .search-field input[type="search"],
+  .auth-main .auth-form .form-control, .main-content .task-filters .form-select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  dialog { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 16px; }
   .tabs { gap: 20px; }
   .calendar-switch { gap: 8px; }
-  .calendar-period { gap: 14px; }
+  .calendar-period { flex-wrap: wrap; gap: 14px; }
+  .month-view .mini-calendar td { height: 44px; }
+  .scroll-hint { display: block; margin: 0 0 8px; color: #53627a; font-size: 12px; }
+}
+@media (min-width: 550px) and (max-width: 760px) {
+  .sidebar nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .task-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 400px) {
   .auth-promo-inner { grid-template-columns: minmax(0, 1fr); }
   .auth-illustration { display: none; }
   .filter-group { gap: 6px; }
+}
+@media (max-width: 360px) {
+  .summary-grid.row > .col { width: 100%; }
 }
 
 
